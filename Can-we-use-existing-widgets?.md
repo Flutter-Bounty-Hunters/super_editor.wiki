@@ -1,6 +1,6 @@
 # Can we use existing widgets?
 
-We're building a rich text editor in Flutter. The most economical approach is to use existing widgets, wherever possible. However, we must take are when embracing existing widgets. A given widget might work for immediate needs, but be fundamentally unacceptable for known, future needs.
+We're building a rich text editor in Flutter. The most economical approach is to use existing widgets, wherever possible. However, we must take care when embracing existing widgets. A given widget might work for immediate needs, but be fundamentally unacceptable for known, future needs.
 
 This document describes the analysis of various, existing Flutter widgets with regard to their suitability for use within this rich text editor implementation.
 
