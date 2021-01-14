@@ -13,8 +13,10 @@ https://api.flutter.dev/flutter/material/TextField-class.html
 
 A `TextField` is described as an implementation of a "Material text field". In other words, the appearance and interactions implemented within a `TextField` adhere to the requirements of a standalone Material component for text entry. This use-case is so narrow that the documentation suggests a different widget should be used to achieve a "Cupertino" style. Given the specificity of the `TextField`s visual design and user interactions, it does not make sense to utilize `TextField` widgets within the rich text editor's implementation. Invariably, a lot of work would go into undoing behavior within `TextField`. Furthermore, `TextField` may implement undesired behaviors that can't be turned off or avoided.
 
+**`TextField` does not appear to be a legitimate option for implementing a rich text editor.**
+
 ### EditableText
-In theory, a `TextField` widget could represent a single editable paragraph or list item within a rich text editor. Would that make sense?
+In theory, a `EditableText` widget could represent a single editable paragraph or list item within a rich text editor. Would that make sense?
 
 https://api.flutter.dev/flutter/widgets/EditableText-class.html
 
