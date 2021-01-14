@@ -80,4 +80,20 @@ Any widget might have unique rules for how the cursor looks at any moment. Typic
 ### Possible Implementation
 The canonical approach to "shared control" between widgets in Flutter is to define some kind of "controller" class and then pass an instance of that controller to the various widgets that want to participate. That seems like a reasonable starting point to orchestrate common editor behaviors.
 
-TODO:
+Here is a jumping-off point for an API:
+
+**TODO: This API is still being brainstormed.**
+
+**RichTextEditorComponent**
+ * onSelectionBoundsChange(Rect bounds)
+ * onSelectAllRequested()
+
+**RichTextEditorController**
+ * addComponent(RichTextEditorComponent component)
+ * removeComponent(RichTextEditorComponent component)
+ * setHoverCursor(CursorStyle cursor)
+ * setOverrideCursor(CursorStyle cursor) // e.g., drag selection might want to impose constant cursor while dragging
+
+** Obvious Limitations of the API **
+ * Cursor control is not extensible. It's either based on the current hovering widget or a singular override
+ * Select-All is a special command. It's unclear if other commands can be implemented without controller API changes.
