@@ -1,0 +1,42 @@
+# Open Dev Questions
+
+### Is there a better way to handle gesture interactions?
+
+The specified editor behavior requires double-tap to select a word, double-tap and drag to select multiple words, triple-tap to select a paragraph, and triple-tap and drag to select multiple paragraphs. Other editors may want different behaviors.
+
+An early spike to investigate these behaviors used a `RawGestureDetector` that took over gesture handling for the entire editor area. If this is truly necessary, then the editor has to explicitly implement gesture propagation to its children. 
+
+For example, consider an image that the user can tap to select. When selected, the user can press delete to remove it. When the user taps anywhere else, the image is deselected.
+
+The editor gesture detector could forward taps to its children, but that's just one gesture. What if a piece of the editor content wants to respond to pans, or even custom gestures?
+
+It seems like we're re-inventing the gesture system, but I'm not sure how we're supposed to integrate with the existing gesture system if we want to provide the aforementioned selection capabilities.
+
+### What, if anything, are we "declaring" about a document or editor?
+
+The Flutter widget system is all about declaring layout and painting expectations. When expectations change, we rebuild the widget tree with a new set of expectations, and a new painting is rendered.
+
+As we consider the appropriate design for a rich text editor, which aspects of such an editor, or document would make sense in a declarative paradigm?
+
+Perhaps we could declare document display fragments: title, paragraph, list item, image, etc. This would make sense for a document at a moment in time. However, an editor is all about the many ways that the document might change: typing new characters, deleting one character at a time, pressing `enter` and creating a new paragraph, selecting across multiple fragments and pressing `delete`, pressing `delete` in an empty fragment, etc. With all of this composing complexity, and considering that a developer would never manually compose a document in a real world scenario, is there any benefit to representing these fragments as widgets?
+
+Another angle might be to think more in terms of editor capabilities. For example, perhaps we introduce widgets like (just spitballing): 
+
+* `Selectable`: takes action based on taps and drag selection inclusion
+* `Composable`: similar to `Selectable`, but takes action based on the specific selection rectangle overlap
+* `Repositionable`: draggable up and down the editor/document
+
+A strong set of such widgets could alleviate common gesture situations. However, we'd still need a clear path to integrate custom gestures and features without rebuilding the entire editor.
+
+### How do we expect editors to be built?
+
+This package is intended to support arbitrary editor goals. Different editors may select different options for:
+
+* Typography and typesetting
+* Surrounding decoration
+* Text selection rules (double-tap, triple-tap, drag, etc)
+* Text selection appearance
+* Which commands are supported, how they're displayed, and what the quick-keys are (`CMD+C`, `CMD+V`, etc)
+* Custom serialization formats: HTML, Word, etc.
+
+When a developer sits down to build a new editor with the tools in this package, where do we expect that developer to begin? Is that developer sending lots of properties into a `RichTextEditor` widget? Or is the developer defining his/her own `MyCustomTextEditor` and then building it up with various widgets, render objects, and gesture recognizers that are available in this package?
