@@ -40,3 +40,15 @@ This package is intended to support arbitrary editor goals. Different editors ma
 * Custom serialization formats: HTML, Word, etc.
 
 When a developer sits down to build a new editor with the tools in this package, where do we expect that developer to begin? Is that developer sending lots of properties into a `RichTextEditor` widget? Or is the developer defining his/her own `MyCustomTextEditor` and then building it up with various widgets, render objects, and gesture recognizers that are available in this package?
+
+### How do we keep a title and one paragraph always in the editor?
+
+The first editor that we're building begins with an empty title and an empty paragraph. These fragments can be empty, but they can't be deleted. Also, while the content entry begins as an empty paragraph, it could become a header, or any other type of content.
+
+This behavior is clearly editor-specific, and yet it reflects constraints on the document. 
+
+How do we plan to implement this, and how do we plan to allow others to do things differently?
+
+What happens if we try to load a document into this editor where the 1st element is not a title?
+
+What happens if we try to load a document into this editor with more than 1 title?
