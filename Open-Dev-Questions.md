@@ -16,6 +16,8 @@ On desktop and web we could use a `RawKeyboardListener` to process every charact
 
 **The downside is that we may design an abstraction that maps poorly to the mobile `TextInputClient`.**
 
+---
+
 ### Is there a better way to handle gesture interactions?
 
 The specified editor behavior requires double-tap to select a word, double-tap and drag to select multiple words, triple-tap to select a paragraph, and triple-tap and drag to select multiple paragraphs. Other editors may want different behaviors.
@@ -27,6 +29,8 @@ For example, consider an image that the user can tap to select. When selected, t
 The editor gesture detector could forward taps to its children, but that's just one gesture. What if a piece of the editor content wants to respond to pans, or even custom gestures?
 
 It seems like we're re-inventing the gesture system, but I'm not sure how we're supposed to integrate with the existing gesture system if we want to provide the aforementioned selection capabilities.
+
+---
 
 ### What, if anything, are we "declaring" about a document or editor?
 
@@ -44,6 +48,8 @@ Another angle might be to think more in terms of editor capabilities. For exampl
 
 A strong set of such widgets could alleviate common gesture situations. However, we'd still need a clear path to integrate custom gestures and features without rebuilding the entire editor.
 
+---
+
 ### How do we expect editors to be built?
 
 This package is intended to support arbitrary editor goals. Different editors may select different options for:
@@ -56,6 +62,8 @@ This package is intended to support arbitrary editor goals. Different editors ma
 * Custom serialization formats: HTML, Word, etc.
 
 When a developer sits down to build a new editor with the tools in this package, where do we expect that developer to begin? Is that developer sending lots of properties into a `RichTextEditor` widget? Or is the developer defining his/her own `MyCustomTextEditor` and then building it up with various widgets, render objects, and gesture recognizers that are available in this package?
+
+---
 
 ### How do we keep a title and one paragraph always in the editor?
 
