@@ -1,5 +1,21 @@
 # Open Dev Questions
 
+### Should we use a `RawKeyboardListener` instead of a `TextInputClient`?
+
+`EditableText` and its higher-level compositions behave as a `TextInputClient`.
+
+Upon investigation, most of the interaction with a `TextInputClient` revolves around the "client", historically meaning iOS and Android, making implicit changes to the content being edited. For example: Android may offer an auto-correction for a selection of the text, or inject auto-fill content.
+
+My first reaction is that pretty much everything that a `TextInputClient` implements is irrelevant for a desktop and/or web rich text editor. That said, use of this rich text editor on mobile would probably require that these behaviors be implemented.
+
+**This raises an interesting question: Should we abstract keyboard input? **
+
+On desktop and web we could use a `RawKeyboardListener` to process every character that is entered, along with all command keys. When we get to mobile, we can adapt the `TextInputClient` contract to match our abstraction.
+
+**The upside is that for the time being, we can work directly with every keyboard key, which gives us complete control. And we can design whatever abstraction suites us.**
+
+**The downside is that we may design an abstraction that maps poorly to the mobile `TextInputClient`.**
+
 ### Is there a better way to handle gesture interactions?
 
 The specified editor behavior requires double-tap to select a word, double-tap and drag to select multiple words, triple-tap to select a paragraph, and triple-tap and drag to select multiple paragraphs. Other editors may want different behaviors.
