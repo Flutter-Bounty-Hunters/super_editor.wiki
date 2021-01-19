@@ -8,7 +8,7 @@ Upon investigation, most of the interaction with a `TextInputClient` revolves ar
 
 My first reaction is that pretty much everything that a `TextInputClient` implements is irrelevant for a desktop and/or web rich text editor. That said, use of this rich text editor on mobile would probably require that these behaviors be implemented.
 
-**This raises an interesting question: Should we abstract keyboard input? **
+**This raises an interesting question: Should we abstract keyboard input?**
 
 On desktop and web we could use a `RawKeyboardListener` to process every character that is entered, along with all command keys. When we get to mobile, we can adapt the `TextInputClient` contract to match our abstraction.
 
