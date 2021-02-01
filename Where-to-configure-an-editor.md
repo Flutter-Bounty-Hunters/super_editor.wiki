@@ -6,7 +6,7 @@ It's critical that an open source editor support easy configuration of details t
 * Command a `DocumentEditor`
 * Query a `DocumentLayout` and `DocumentComponent`s
 * Apply a `DocumentSelection`
-* Orchestrate everything with a `DocumentComposer`
+* Orchestrate user interactions and document editing with a `DocumentComposer`
 * Bring everything together in an `EditableDocument`
 * Package the `EditableDocument` along with all other bells and whistles in a custom `Editor`.
 
