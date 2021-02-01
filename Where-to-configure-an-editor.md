@@ -6,7 +6,7 @@ This page tracks a number of configurations and use-cases that should be easily 
 TODO
 
 ### Implement a new keyboard shortcut
-TODO
+Add a new rule to the `DocumentComposer`'s list of rules.
 
 ### Display hint text for title and 1st paragraph
 1. Create a new component widget that renders hint text when desired
