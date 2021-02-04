@@ -59,6 +59,7 @@ There may be a more sophisticated contract that would allow for the counter-exam
 
 **Pro's:**
  * Easy to reason about what will happen.
+ * Easy to test. All intra-node rules can be tested with just a single entity instead of an entire document.
 
 **Con's:**
  * The rigid delegation structure could prove to be an issue. Can we truly represent selection and edit rules of arbitrary complexity?
