@@ -13,7 +13,7 @@ TODO: insert a diagram of monoliths on the boundary vs the interior
 The Flutter community likes to debate the concept of "state management". This concept is ill-defined and distracts from real software engineering concerns. This project will never internally incorporate BLoCs, Redux stores, or any other perceived notion of a "state management solution". Instead, SuperEditor will model the roles, relationships, rules, and invariants of an extensible text editor.
 
 ## Comments are not optional
-Every public member must have DartDoc style comments. All comments should concisely communicate the purpose and nature of the class, method, or member in a way that a typical developer is likely to understand.
+Every public member must have DartDoc style comments. All comments should concisely communicate the purpose and nature of the class, method, or property in a way that a typical developer is likely to understand.
 
 Most private members should also contain comments. The purpose of comments is to inform and direct other developers who are reading your code. Developers read private code, too. Treat private code with an equal level of respect.
 
