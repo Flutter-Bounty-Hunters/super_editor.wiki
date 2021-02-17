@@ -43,7 +43,13 @@ Tap and drag selections, as well as all keyboard input flows through the documen
 It might be tempting to merge the concept of a document interactor with the document layout or some other component, however, every editor is likely to want slightly different rules for user interaction. Therefore, this behavior is encapsulated in the document interactor to reduce the work needed to replace the behavior. If the interactor were merged with the document layout then the entire document layout would need to be rewritten just to implement different rules for what double-tap and triple-tap mean for selection.
 
 ## Document Composer
-TODO: disambiguate from editor experience
+The document composer holds the document selection that changes over time.
+
+TODO: does the document composer hold the text style mode? should that capability be abstracted to include things like alignment? or should those properties move to some other component?
 
 ## Editor Experience
-TODO: disambiguate from document composer
+The editor experience brings all of the above pieces together to present a visual editor.
+
+The editor experience is given a `Document` and a `DocumentEditor`. The editor experience internally creates a `DocumentComposer` and builds a widget tree with a `DocumentLayout` and a `DocumentInteractor`.
+
+The editor experience is a widget, and therefore it can be composed within a broader app.
