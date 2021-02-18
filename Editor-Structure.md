@@ -6,7 +6,7 @@ SuperEditor is composed of the following pieces:
 1. Document Layout
 1. Document Interactor
 1. Document Composer
-1. Editor Experience
+1. Editor
 
 Each of these pieces are discussed below.
 
@@ -47,9 +47,9 @@ The document composer holds the document selection that changes over time.
 
 TODO: does the document composer hold the text style mode? should that capability be abstracted to include things like alignment? or should those properties move to some other component?
 
-## Editor Experience
-The editor experience brings all of the above pieces together to present a visual editor.
+## Editor
+The editor brings all of the above pieces together to present a visual editor.
 
-The editor experience is given a `Document` and a `DocumentEditor`. The editor experience internally creates a `DocumentComposer` and builds a widget tree with a `DocumentLayout` and a `DocumentInteractor`.
+The editor is given a `Document` and a `DocumentEditor`. The editor experience internally creates a `DocumentComposer` and builds a widget tree with a `DocumentLayout` and a `DocumentInteractor`.
 
 The editor experience is a widget, and therefore it can be composed within a broader app.
