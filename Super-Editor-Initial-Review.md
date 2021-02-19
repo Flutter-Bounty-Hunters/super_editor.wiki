@@ -37,3 +37,16 @@ At a high level, the spike code can be broken down as follows:
 
 # Understanding the current API
 
+The purpose and relationship between core abstractions is detailed here:
+https://github.com/superlistapp/rich_text_editor/wiki/Editor-Structure
+
+# Guiding questions
+
+As you review the API and implementation, any insights related to our priorities and principles is welcome.
+
+That said, here are some guiding questions that may trigger some thoughts:
+
+* Do any of Super Editor's decisions repeat mistakes that other editors (beyond Flutter) have made? Have we failed to learn from any important lessons that other editor's have demonstrated?
+* If you had to sit down and display your own version of Super Editor, could you do it? If not, why not? How might we make it easier or more obvious?
+* Can you think of any obvious editor features that would likely cause problems for the current API?
+* Do you personally find the API to make sense, or does it feel wrong? If it feels wrong, describe some of the situations that you think should be handled differently by the API.
