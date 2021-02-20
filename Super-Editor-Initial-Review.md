@@ -4,7 +4,7 @@ We've implemented a number of early features in a prototype spike. It's importan
 
 # Current state
 
-At the moment, a spike has been completed that implements enough features to give us confidence in the abstracts within the spike.
+At the moment, a spike has been completed that implements enough features to give us confidence in the abstractions within the spike.
 
 No code has been added to the package itself. We'd like to get some feedback on the API before moving the code to the package.
 
