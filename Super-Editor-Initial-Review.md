@@ -58,7 +58,7 @@ https://github.com/superlistapp/rich_text_editor/wiki/Editor-Structure
 
 # Guiding questions
 
-As you review the API and implementation, any insights related to our priorities and principles is welcome.
+As you review the API and implementation, any insights related to our priorities and principles are welcome.
 
 That said, here are some guiding questions that may trigger some thoughts:
 
