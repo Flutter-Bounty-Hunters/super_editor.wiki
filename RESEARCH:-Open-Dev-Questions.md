@@ -85,4 +85,4 @@ What happens if we try to load a document into this editor where the 1st element
 
 What happens if we try to load a document into this editor with more than 1 title?
 
-** Update - Feb 19, 2021: Displaying hint text is accomplished by supplying a component builder that returns a special component for the 1st and 2nd nodes, which knows how and when to display hint text. Preventing deletion of the 1st and/or 2nd node currently requires either an intercepting keyboard event handler to prevent it, or a `DocumentEditor` subclass that prevents it. Neither of these options are great and we should look for a more natural place to implement such rules.**
+**Update - Feb 19, 2021: Displaying hint text is accomplished by supplying a component builder that returns a special component for the 1st and 2nd nodes, which knows how and when to display hint text. Preventing deletion of the 1st and/or 2nd node currently requires either an intercepting keyboard event handler to prevent it, or a `DocumentEditor` subclass that prevents it. Neither of these options are great and we should look for a more natural place to implement such rules.**
