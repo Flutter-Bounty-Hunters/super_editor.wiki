@@ -34,6 +34,10 @@ https://github.com/superlistapp/rich_text_editor/wiki/RESEARCH:-Early-editor-fea
 
 # Understanding the current code
 
+The following technical decisions were made early on:
+
+https://github.com/superlistapp/rich_text_editor/wiki/Technical-Decisions
+
 At a high level, the spike code can be broken down as follows:
 
 * Code that's useful beyond the scope of a text editor, e.g., `SelectableText` and `MultiTapGestureDetector`.
