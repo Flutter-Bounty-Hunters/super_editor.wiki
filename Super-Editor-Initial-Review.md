@@ -26,6 +26,12 @@ We think the following principles help serve the project priorities.
 1. **Composition, wherever possible.** Users who need a truly unique experience can re-use as much of the existing experience as possible.
 1. **Demo everything.** Make the editor's feature set clear by providing visual demos for everything that is implemented, for example, cmd + left arrow moves the caret to the beginning of the line.
 
+# Spike features
+
+The current spike implements the following features to help stress test the API/abstractions:
+
+https://github.com/superlistapp/rich_text_editor/wiki/RESEARCH:-Early-editor-features
+
 # Understanding the current code
 
 At a high level, the spike code can be broken down as follows:
