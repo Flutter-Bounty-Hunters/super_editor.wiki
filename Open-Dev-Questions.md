@@ -16,6 +16,8 @@ On desktop and web we could use a `RawKeyboardListener` to process every charact
 
 **The downside is that we may design an abstraction that maps poorly to the mobile `TextInputClient`.**
 
+**UPDATE - Feb 19, 2021: We are using `RawKeyboardListener` for early releases and we're avoiding `TextInputClient`. Early releases will not support mobile.**
+
 ---
 
 ### Is there a better way to handle gesture interactions?
@@ -29,6 +31,8 @@ For example, consider an image that the user can tap to select. When selected, t
 The editor gesture detector could forward taps to its children, but that's just one gesture. What if a piece of the editor content wants to respond to pans, or even custom gestures?
 
 It seems like we're re-inventing the gesture system, but I'm not sure how we're supposed to integrate with the existing gesture system if we want to provide the aforementioned selection capabilities.
+
+**Update - Feb 19, 2021: We're baking the gesture controls into a class called `DocumentInteractor`. If needed, this class can be replaced by the end-user. We may also add some configuration options to `DocumentInteractor` to make it a bit more versatile. This doesn't completely solve the issue of per-component gesture detection, but we also don't need per-component gesture detection at this time.**
 
 ---
 
@@ -48,6 +52,8 @@ Another angle might be to think more in terms of editor capabilities. For exampl
 
 A strong set of such widgets could alleviate common gesture situations. However, we'd still need a clear path to integrate custom gestures and features without rebuilding the entire editor.
 
+**Update - Feb 19, 2021: Document nodes model things like paragraphs, images, and horizontal rules. However, these nodes do not have corresponding widgets. Instead, we've introduced `DocumentLayout`, `DocumentComponent`, and `TextComposable`, each of which plays a role in the widget tree to implement document editing.**
+
 ---
 
 ### How do we expect editors to be built?
@@ -63,6 +69,8 @@ This package is intended to support arbitrary editor goals. Different editors ma
 
 When a developer sits down to build a new editor with the tools in this package, where do we expect that developer to begin? Is that developer sending lots of properties into a `RichTextEditor` widget? Or is the developer defining his/her own `MyCustomTextEditor` and then building it up with various widgets, render objects, and gesture recognizers that are available in this package?
 
+**Update - Feb 19, 2021: The editor abstraction spike contains 3 editor variations: standard, plain text, and dark mode. These exemplify how editors can/will be customized**
+
 ---
 
 ### How do we keep a title and one paragraph always in the editor?
@@ -76,3 +84,5 @@ How do we plan to implement this, and how do we plan to allow others to do thing
 What happens if we try to load a document into this editor where the 1st element is not a title?
 
 What happens if we try to load a document into this editor with more than 1 title?
+
+** Update - Feb 19, 2021: Displaying hint text is accomplished by supplying a component builder that returns a special component for the 1st and 2nd nodes, which knows how and when to display hint text. Preventing deletion of the 1st and/or 2nd node currently requires either an intercepting keyboard event handler to prevent it, or a `DocumentEditor` subclass that prevents it. Neither of these options are great and we should look for a more natural place to implement such rules.**
