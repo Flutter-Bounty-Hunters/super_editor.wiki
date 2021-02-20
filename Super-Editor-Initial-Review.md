@@ -8,7 +8,7 @@ At the moment, a spike has been completed that implements enough features to giv
 
 No code has been added to the package itself. We'd like to get some feedback on the API before moving the code to the package.
 
-The spike contains many minor areas for improvement. There are a number TODOs, the code is littered with `print()` statements, and some corners were cut along the way. For the most part, these are non-issues. They'll be dealt with during the migration to the package. What we'd really like to know is if the abstractions look sound and the API helps us achieve the project priorities.
+The spike contains many minor areas for improvement. There are a number of TODOs, the code is littered with `print()` statements, and some corners were cut along the way. For the most part, these are non-issues. They'll be dealt with during the migration to the package. What we'd really like to know is if the abstractions look sound and the API helps us achieve the project priorities.
 
 # Project priorities
 
