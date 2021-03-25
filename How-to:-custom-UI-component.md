@@ -95,7 +95,7 @@ A new `TextWithHintComponent` is instantiated and returned. This component is re
 
 ## Define a custom component widget
 
-Typically, a custom `ComponentBuilder` is defined for the purpose of rendering a custom component within the editor.
+Typically, a custom `ComponentBuilder` is defined for the purpose of rendering a new type of `Widget` within the `DocumentLayout`.
 
 The following is one possible implementation of `TextWithHintComponent`, achieving hint text in the first paragraph of an empty document.
 
