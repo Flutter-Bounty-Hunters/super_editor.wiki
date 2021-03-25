@@ -154,10 +154,10 @@ class TextWithHintComponent extends StatelessWidget {
               color: const Color(0xFFC3C1C1),
             ),
           ),
-          // Display a standard text component. Even though there
-          // is no text, by definition, displaying the standard
-          // text component gives us the standard height for a line
-          // of paragraph text. This avoid a jarring change in height
+          // Display a standard text component. We know that there
+          // isn't any text, but displaying the standard text
+          // component gives us the standard height for a line
+          // of paragraph text. This avoids a jarring change in height
           // when the first character is entered.
           Positioned.fill(
             child: TextComponent(
