@@ -178,4 +178,4 @@ The most important thing about building a `Widget` as a document component is co
 
 Typically, the widget returned from a `ComponentBuilder` should attach itself directly to the `documentComponentKey`. However, in this example, because an existing component is being wrapped by other widgets, and those widgets don't change the visual size of the component, the `documentComponentKey` is given to the `TextComponent` descendant.
 
-Regardless which widget receives the `documentComponentKey`, that widget must be a `StatefulWidget` and its `State` object must implement `DocumentComponent`. The `DocumentComponent` API includes all the functionality that every visual component must implement to play nicely within a `DocumentLayout` that contains other `DocumentComponent`s.
+Regardless which widget receives the `documentComponentKey`, that widget must be a `StatefulWidget` and its `State` object must implement `DocumentComponent`. The `DocumentComponent` API includes all the functionality that every visual component must implement to play nicely within a `DocumentLayout` with other `DocumentComponent`s.
