@@ -174,8 +174,8 @@ class TextWithHintComponent extends StatelessWidget {
 }
 ```
 
-The most important thing about building a `Widget` as a document component is correctly handling the `documentComponentKey`. The editor uses `documentComponentKey`s to locate the position and sizes of components within a document.
+The most important thing about building a `Widget` as a document component is correctly handling the `documentComponentKey`. The editor uses `documentComponentKey`s to locate the position and size of components within a document.
 
-Typically, the widget returned from a `ComponentBuilder` should attach itself to the `documentComponentKey`. In this example, because an existing component is being wrapped by other widgets, and those widgets don't change the visual size of the component, the `documentComponentKey` is given to the `TextComponent`.
+Typically, the widget returned from a `ComponentBuilder` should attach itself directly to the `documentComponentKey`. However, in this example, because an existing component is being wrapped by other widgets, and those widgets don't change the visual size of the component, the `documentComponentKey` is given to the `TextComponent` descendant.
 
-Regardless of whichever widget receives the `documentComponentKey`, that widget must be a `StatefulWidget` and its `State` object must implement `DocumentComponent`. The `DocumentComponent` API includes all the functionality that every visual component must implement to play nicely within a `DocumentLayout` that contains other `DocumentComponent`s.
+Regardless which widget receives the `documentComponentKey`, that widget must be a `StatefulWidget` and its `State` object must implement `DocumentComponent`. The `DocumentComponent` API includes all the functionality that every visual component must implement to play nicely within a `DocumentLayout` that contains other `DocumentComponent`s.
