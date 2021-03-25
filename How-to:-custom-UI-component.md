@@ -30,7 +30,7 @@ A `ComponentBuilder` function is responsible for creating a `Widget` that render
 
 ### Return `null` if the content doesn't apply to this builder
 
-For every piece of content in a `Document`, the list of `ComponentBuilder`s is asked to provide a `DocumentComponent` `Widget`. The first `ComponentBuilder` in the list to return a `Widget` is the builder that's used for that content. In other words, all of the `ComponentBuilder`s are in a priority list.
+For every piece of content in a `Document`, the list of `ComponentBuilder`s is asked to provide a `Widget`. The first `ComponentBuilder` in the list to return a `Widget` is the builder that's used for that content. In other words, all of the `ComponentBuilder`s are in a priority list.
 
 Due to the `ComponentBuilder` priority list, whenever a builder is asked to build a `Widget` for content or a situation that doesn't apply, the builder needs to return `null`. Therefore, a good first step when building a `ComponentBuilder` is to filter out all the situations that don't apply.
 
