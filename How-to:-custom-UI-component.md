@@ -91,9 +91,7 @@ Widget firstParagraphHintComponentBuilder(ComponentContext componentContext) {
 }
 ```
 
-Visual components might require knowledge that comes from inspecting the associated `DocumentNode`, or inspecting the rest of the `Document`. In this example, the desired text alignment for the hint text requires knowledge about the `ParagraphNode`'s alignment preference, which exists in the `ParagraphNode`'s `metadata` table.
-
-Once all of the necessary information is obtained, a new `TextWithHintComponent` is instantiated and returned. This component is rendered like any other widget within the editor.
+A new `TextWithHintComponent` is instantiated and returned. This component is rendered like any other widget within the editor.
 
 ## Define a custom component widget
 
