@@ -6,7 +6,7 @@ Let's say that you want to introduce a custom component that shows hint text for
 
 ## Customize your editor
 
-Add your custom `ComponentBuilder` to the top of the list of `ComponentBuilder`s given to your `Editor` (you'll implement the `ComponentBuilder` in the next step).
+Add a custom `ComponentBuilder` to the top of the list of `ComponentBuilder`s given to your `Editor` (you'll implement the `ComponentBuilder` in the next step).
 
 ```dart
 Editor.custom(
