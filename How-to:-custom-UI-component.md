@@ -18,7 +18,11 @@ Editor.custom(
 );
 ```
 
-Notice the list of `defaultComponentBuilders` that are added after `firstParagraphHintComponentBuilder`. Those the standard component builders for the `Editor`. If you don't include the `defaultComponentBuilders` in the list then the `Editor` will not know how to build all of the standard visual components.
+In this example, an `Editor` widget is built with a custom list of `componentBuilder`s. This list of `ComponentBuilder`s is responsible for building every possible widget that might appear in the `DocumentLayout`.
+
+`firstParagraphHintComponentBuilder` is the new `ComponentBuilder` that is added to display hint text when the document is empty.
+
+Notice that a list of `defaultComponentBuilders` are added after `firstParagraphHintComponentBuilder`. The `defaultComponentBuilders` are the standard component builders for the `Editor`. If you don't include the `defaultComponentBuilders` in the list then the `Editor` will not know how to build all of the standard visual components.
 
 ## Define a new `ComponentBuilder`
 
