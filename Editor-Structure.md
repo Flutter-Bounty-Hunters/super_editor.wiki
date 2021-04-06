@@ -1,4 +1,4 @@
-SuperEditor is composed of the following pieces:
+SuperEditor is composed of the following core abstractions:
 
 1. Document
 1. Document Editor
