@@ -10,6 +10,6 @@ To see what's changed across versions, please see the [CHANGELOG](https://github
 
 To quickly see Super Editor in action, clone the `super_editor` project and run the `/example` app.
 
-To display an editor in your project, see [How to: display an editor](How-to:-display-an-editor).
+To display an editor in your project, see [How to: display an editor](https://github.com/superlistapp/super_editor/wiki/How-to:-display-an-editor).
 
-To display custom components within an editor, see [How to: custom UI component](How-to:-custom-UI-component).
+To display custom components within an editor, see [How to: custom UI component](https://github.com/superlistapp/super_editor/wiki/How-to:-custom-UI-component).
