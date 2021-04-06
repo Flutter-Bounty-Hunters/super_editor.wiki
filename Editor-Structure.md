@@ -50,6 +50,6 @@ TODO: does the document composer hold the text style mode? should that capabilit
 ## Editor
 The editor brings all of the above pieces together to present a visual editor.
 
-The editor is given a `Document` and a `DocumentEditor`. The editor experience internally creates a `DocumentComposer` and builds a widget tree with a `DocumentLayout` and a `DocumentInteractor`.
+The `Editor` widget is given a `DocumentEditor`, which internally references a `Document`. The `Editor` internally creates a `DocumentComposer` and builds a widget tree with a `DocumentLayout` and a `DocumentInteractor`.
 
-The editor experience is a widget, and therefore it can be composed within a broader app.
+The `Editor` is a widget, and therefore it can be composed within a broader app.
