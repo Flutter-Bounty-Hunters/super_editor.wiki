@@ -1,8 +1,8 @@
-Here are some snippets of code to accomplish various things within the initial spike.
+To display an editor, you first need a `Document` to display within the editor.
 
 # Compose a document
 
-Documents are currently entirely in memory and don't support any import/export formats.
+Documents are currently entirely in-memory.
 
 You can compose a document with code similar to the following:
 
@@ -105,8 +105,13 @@ return MutableDocument(nodes: [
 Display a standard editor with default behavior and rendering:
 
 ```dart
+  // Create a DocumentEditor in initState() or some other location
+  // that only runs once.
+  final documentEditor = DocumentEditor(document: doc);
+
+  // In a build() method, create the Editor widget.
   return Editor.standard(
-    editor: DocumentEditor(document: doc),
+    editor: documentEditor,
     showDebugPaint: showDebugPaint, // Optional: true to paint debug style UI, false otherwise
   );
 ```
@@ -116,8 +121,10 @@ Display a standard editor with default behavior and rendering:
 Display an editor that only shows plain text styling, and displays placeholder boxes for all non-paragraph nodes:
 
 ```dart
+  final documentEditor = DocumentEditor(document: doc);
+
   return Editor.custom(
-    editor: DocumentEditor(document: doc),
+    editor: documentEditor,
     textStyleBuilder: (attributions) {
       // Force all text to look the same, regardless of attributions.
       return TextStyle(
@@ -146,8 +153,10 @@ Display an editor that only shows plain text styling, and displays placeholder b
 Display an editor in dark mode with a custom font:
 
 ```dart
+  final documentEditor = DocumentEditor(document: doc);
+
   return Editor.custom(
-    editor: DocumentEditor(document: doc),
+    editor: documentEditor,
     textStyleBuilder: (attributions) {
       // Make the text white and use a custom GoogleFont.
       final style = defaultStyleBuilder(attributions);
