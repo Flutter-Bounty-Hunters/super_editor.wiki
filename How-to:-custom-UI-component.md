@@ -37,7 +37,7 @@ Due to the `ComponentBuilder` priority list, whenever a builder is asked to buil
 ```dart
 Widget firstParagraphHintComponentBuilder(ComponentContext componentContext) {
   // We only care about paragraphs.
-  final paragraphNode = componentContext.currentNode;
+  final paragraphNode = componentContext.documentNode;
   if (paragraphNode is! ParagraphNode) {
     return null;
   }
