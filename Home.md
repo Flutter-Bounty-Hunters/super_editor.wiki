@@ -1,10 +1,10 @@
 **Super Editor is an open source, configurable, extensible text editor and document renderer for Flutter apps.**
 
-To get started with Super Editor, please see the [README](super_editor/README.md).
+To get started with Super Editor, please see the [README](https://github.com/superlistapp/super_editor/blob/main/super_editor/README.md).
 
-To contribute to Super Editor, please see the [CONTRIBUTING guide](https://github.com/superlistapp/super_editor/blob/main/CONTRIBUTING.md).
+To contribute to Super Editor, please see the [CONTRIBUTING guide](https://github.com/superlistapp/super_editor/blob/main/super_editor/CONTRIBUTING.md).
 
-To see what's changed across versions, please see the [CHANGELOG](https://github.com/superlistapp/super_editor/blob/main/CHANGELOG.md).
+To see what's changed across versions, please see the [CHANGELOG](https://github.com/superlistapp/super_editor/blob/main/super_editor/CHANGELOG.md).
 
 ## Get Started
 
