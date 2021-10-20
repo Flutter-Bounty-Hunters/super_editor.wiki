@@ -1,4 +1,4 @@
-Super Editor introduces a number of terms that are specific to the package. They are defined here.
+Super Editor introduces a number of concepts and relationships that are specific to the package. They are defined here.
 
  * `SuperEditor`: The code term `SuperEditor` refers to the widget that displays a document editing experience. This includes gesture interaction, keyboard movement, and document manipulation.
  * `Editor`: The API responsible for altering a document's content, independent of UI.
