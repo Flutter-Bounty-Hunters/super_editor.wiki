@@ -45,7 +45,7 @@ Widget build(BuildContext context) {
 }
 ```
 
-## Commands
+## EditorCommands to EditRequests and EditCommands
 The concept of editor commands existed before `v0.3.0`, but in `v0.2.x` those commands could mutate anything at any time. The primary change in `v0.3.0` is that all changes need to happen within a single pipeline.
 
 A command in `v0.2.x` would look something like:
@@ -99,6 +99,38 @@ class MyCommand implements EditCommand {
 
   @override
   void execute(EditContext context, CommandExecutor executor) {
+    // command behavior here
+  }
+}
+```
+
+## Implementing EditRequests and EditCommands
+In most situations, an editor behavior should include both an `EditRequest` and an `EditCommand`.
+
+An `EditRequest` represents a desire for a change. An `Editor` maps a given `EditRequest` to some `EditCommand`.
+
+```dart
+class MyRequest implements EditRequest {
+  const MyRequest({
+    // args
+  });
+
+  // properties
+}
+```
+
+An `EditCommand` mutates things to cause a desired change.
+
+```dart
+class MyCommand implements EditCommand {
+  const MyCommand({
+    // args
+  });
+
+  // properties
+
+  @override
+  void execute(EditContext context, CommandExecutor executor) {
     // Most commands will require access to the mutable version of the Document, and the
     // mutable version of the DocumentComposer.
     //
@@ -106,6 +138,41 @@ class MyCommand implements EditCommand {
     // just like this.
     final document = context.find<MutableDocument>(Editor.documentKey);
     final composer = context.find<MutableComposer>(Editor.composerKey);
+
+    // Mutate the document however you want.
+
+    // Mutate the composer however you want.
+
+    // After making desired changes, report those changes so that reactions and listeners
+    // can see what changed.
+    executor.logChanges([
+      DocumentEdit(
+        NodeChangeEvent(someNodeId),
+      ),
+      SelectionChangeEvent(...),
+    ]);
+
+    // You can also run other commands from this command, to re-use atomic behavior.
+    executor.executeCommand(
+      MyOtherCommand(...),
+    );
   }
 }
+```
+
+Map `EditRequest`s to `EditCommand`s in the `Editor` constructor:
+
+```dart
+Editor(
+  requestHandlers: [
+    // ...
+    (request) => request is MyRequest
+      ? MyCommand(
+          request.thing1,
+          request.thing2,
+        )
+      : null,
+    // ...
+  ],
+);
 ```
