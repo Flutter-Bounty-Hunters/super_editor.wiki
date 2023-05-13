@@ -108,4 +108,4 @@ class MyCommand implements EditCommand {
     final composer = context.find<MutableComposer>(Editor.composerKey);
   }
 }
-``
+```
