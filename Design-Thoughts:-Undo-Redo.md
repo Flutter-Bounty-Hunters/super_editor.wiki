@@ -179,7 +179,7 @@ Super Editor isn't an application - it's a toolkit to help developers build a sp
 
 Super Editor could, theoretically, use something like a Redux store within itself, which would still allow the editor to use a Redux approach to remember individual saved properties. Again, a Redux store is a glorified map. When all state is held within a map, remembering individual property values is as easy as remembering a path and a value, e.g., `"document.nodes['12345'].text"` -> `"Some text value"`. However, presently, Super Editor doesn't use a global data structure for all editor state. Instead, Super Editor groups together a set of `Editable`s, which includes the `Document` and the `DocumentComposer`. This set of `Editable`s can also be extended by 3rd parties to add other types of things that might be edited within the `Editor`. Given that there is no singular store for all `Editor` data, the Redux approach won't work.
 
-To achieve a history of surgical state changes in Super Editor, the full snapshot approach can be adjusted from above, such that each snapshot includes a partial snapshot instead of a full snapshot. As a result, all snapshots need to be plaid back from the beginning on every change.
+To achieve a history of surgical state changes in Super Editor, the full snapshot approach can be adjusted from above, such that each snapshot includes a partial snapshot instead of a full snapshot. As a result, all snapshots need to be plaid back from the beginning on every undo.
 
 ```
 class Editor {
