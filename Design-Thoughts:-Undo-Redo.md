@@ -223,3 +223,17 @@ class Editor {
 The `Editor` code for surgical updates doesn't look a whole lot different from the pseudo code that stored the whole editor state on every change. You might wonder where the extra work is happening? Primarily, the difference is within each `Editable`. Each `Editable`, such as the `Document`, needs to know how to restore a full snapshot, and also how to restore a partial snapshot. Each `Editable` is responsible for structuring full and partial data in a way that's useful to it. A `Document`, for example, might serialize itself to JSON. That JSON could be used to represent the whole document, as well as a partial change to the document.
 
 ## Transactions, Batching, and Reactions
+The undo/redo system needs to work with transactions, batches, and reactions.
+
+A **transaction** is a group of interdependent changes that must happen together. Either all of them happen, or none of them happen. For example, a text insertion needs to alter the document's text AND move the caret to a new position. If the text changes without moving the caret, it's a bug. If the caret moves without changing the text, it's a bug.
+
+A **batch** is similar to a transaction, in that a group of changes are made together, but a batch is allowed to be broken apart, or re-grouped as desired. For example, imagine that the user types a bunch of words very quickly. The user expects to be able to undo the insertion of all of those words, rather than undo'ing every character. This is achieved by inspecting the change history, noticing a series of individual character insertions, and then grouping all those character insertions into a batch, which can then be undone.
+
+A **reaction** is an arbitrary piece of code that runs in response to an editor change, which might then create another editor change. For example, a reaction might inspect the altered text, look for misspelled words, and then apply an underline style to the misspelled words.
+
+Whatever the undo/redo implementation, it needs to ensure that each of the above behaviors work as expected. 
+
+There are two open questions around reactions:
+
+1. How should reactions be batched with regard to their originating change? Reactions should probably be batched separately, so that the user can always undo a reaction. Although that's not entirely clear, either, because a reaction that underlines a misspelled word shouldn't be undo-able. Perhaps it's a per-reaction choice.
+2. Should reactions be run after a redo, or only during new command executions, or does each reaction need to decide for itself?
