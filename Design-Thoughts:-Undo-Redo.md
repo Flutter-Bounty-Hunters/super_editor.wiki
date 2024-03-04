@@ -73,3 +73,153 @@ class InsertTextCommand implements Command {
   }
 }
 ```
+
+#### Tracking Deltas
+A variation on tracking commands is tracking deltas. A delta is a data structure that captures exactly what changed. For example, the following is a delta that captures a text insertion:
+
+```
+{
+  "type": "text.insertion",
+  "nodeId": "12346",
+  "offset": 25,
+  "text": "insert me",
+}
+```
+
+At first blush, storing deltas might seem more like "Tracking State Changes" than "Tracking Commands". However, some piece of code needs to be able to apply the delta. Applying the text insertion delta requires that a piece of code understand what a "text.insertion" is, where to find the associated `TextNode`, and how to insert the given text into that node. That piece of code is a `Command`, and so we're pretty much right back where we started when we tracked commands. Tracking deltas merely adds another data structure to the equation. 
+
+### Tracking State Changes
+The alternative to tracking commands is to track the literal changes that are caused by a command. Some implementations choose to remember the entire application state after every change, while other implementations choose to only remember the specific properties that were changed by a given command.
+
+The benefit of remembering the entire application state after every change is that it's trivial to move to an earlier state - the current state can be thrown away and replaced by an earlier state. However, this also means that an application retains significantly more state data than is truly needed to run the app.
+
+The benefit of remembering only the properties that are changed by a command is that the application uses the minimum memory necessary to remember the change history. The downside is that the application needs a general means for storing and applying random combinations of properties. 
+
+#### Remembering the whole editor
+Super Editor renders an editor by way of a `Document` and a `DocumentComposer`. The `Document` contains the information, such as `ParagraphNode`s, `ImageNode`s, etc. The `DocumentComposer` contains the user's selection, as well as the insertion mode (e.g., bold is currently activated). We call these objects, and any other object that might be altered during editing, an `Editable`. The `Editor` collects all the `Editable`s and makes them available to the commands that execute the changes.
+
+To remember all editor state, every `Editable` would need to be able to snapshot itself.
+
+```
+abstract interface class Editable {
+  EditableSnapshot createSnapshot();
+}
+
+abstract interface class EditableSnapshot {
+  // Marker interface.
+}
+```
+
+The `EditableSnapshot` might be any kind of object. Every `Editable` would choose its own internal representation. Some might use a `Map`, others a `List`, others comma-separated values.
+
+Of course, `Editable`s would also need to be able to restore a given snapshot:
+
+```
+abstract interface class Editable {
+  EditableSnapshot createSnapshot();
+
+  void restoreSnapshot(EditableSnapshot snapshot);
+}
+```
+
+When remembering every iteration of the global editor state, the `Editor` needs to create snapshots for every `Editable` after every change:
+
+```
+class Editor {
+  final Set<Editable> _editables;
+  final List<Map<String, EditableSnapshot> _history;
+
+  void execute(Command command) {
+    command.execute(...);
+
+    final snapshot = <String, EditableSnapshot>{};
+    for (final editable in _editables) {
+      snapshot[editable.id] = editable.createSnapshot();
+    }
+    _history.add(snapshot);
+  }
+}
+```
+
+With a history of global snapshots, we can implement undo/redo:
+
+```
+class Editor {
+  final Set<Editable> _editables;
+  final List<Map<String, EditableSnapshot> _history;
+  final List<Map<String, EditableSnapshot> _future;
+
+  void undo() {
+    final mostRecentSnapshot = _history.removeLast();
+    for (final editable in _editables.values) {
+      editable.restoreSnapshot(mostRecentSnapshot);
+      // Note: During the executing of this loop, editables will be
+      // in inconsistent states until all restorations are complete.
+      // Make sure no integrity checks happen during this loop.
+    }
+    _future.add(mostRecentSnapshot);
+  }
+
+  void redo() {
+    final nextSnapshot = _future.removeLast();
+    for (final editable in _editables.values) {
+      editable.restoreSnapshot(nextSnapshot);
+    }
+    _history.add(nextSnapshot);
+  }
+}
+```
+
+#### Remembering properties
+Remember individual property values is easier in some implementations than others. For example, an app that already utilizes a Redux store for global application state already has a mechanism for reading and writing individual global properties. In fact, an app that uses Redux already has access to 3rd party packages that add the ability to record groups of property values.
+
+The downside of something like Redux is that it forces your entire application into a shared data model, which has any number of consequences over time. Everything is a tradeoff, and by simplifying all application state to a glorified global map, all the behavior around that global map becomes more complicated as it tries to co-exist around a shared resource.
+
+Super Editor isn't an application - it's a toolkit to help developers build a specific piece of an application. Therefore, Super Editor can't depend upon any particular approach to overall application structure, i.e., Super Editor can't impose Redux on applications.
+
+Super Editor could, theoretically, use something like a Redux store within itself, which would still allow the editor to use a Redux approach to remember individual saved properties. Again, a Redux store is a glorified map. When all state is held within a map, remembering individual property values is as easy as remembering a path and a value, e.g., `"document.nodes['12345'].text"` -> `"Some text value"`. However, presently, Super Editor doesn't use a global data structure for all editor state. Instead, Super Editor groups together a set of `Editable`s, which includes the `Document` and the `DocumentComposer`. This set of `Editable`s can also be extended by 3rd parties to add other types of things that might be edited within the `Editor`. Given that there is no singular store for all `Editor` data, the Redux approach won't work.
+
+To achieve a history of surgical state changes in Super Editor, the full snapshot approach can be adjusted from above, such that each snapshot includes a partial snapshot instead of a full snapshot. As a result, all snapshots need to be plaid back from the beginning on every change.
+
+```
+class Editor {
+  final Set<Editable> _editables;
+  EditableSnapshot _initialSnapshot;
+  final List<Map<String, EditableSnapshot> _history;
+  final List<Map<String, EditableSnapshot> _future;
+
+  void undo() {
+    final mostRecentSnapshot = _history.removeLast();
+    _future.add(mostRecentSnapshot);
+
+    // Restore the initial editor state, which includes all data.
+    for (final editable in _editables.values) {
+      editable.restoreSnapshot(_initialSnapshot[editable.id]);
+    }
+    
+    // Apply every snapshot as a partial change.
+    for (final snapshot in _history) {
+      for (final editable in _editables.values) {
+        editable.applyPartialSnapshot(snapshot[editable.id]);
+      }
+    } 
+  }
+
+  void redo() {
+    final nextSnapshot = _future.removeLast();
+    _history.add(nextSnapshot);
+
+    // In the case of redo, we only need to apply the latest
+    // partial snapshot, because our app state is already up
+    // to date.
+    for (final editable in _editables.values) {
+      editable.applyPartialSnapshot(nextSnapshot);
+    }
+    
+  }
+}
+```
+
+The `Editor` code for surgical updates doesn't look a whole lot different from the pseudo code that stored the whole editor state on every change. You might wonder where the extra work is happening? Primarily, the difference is within each `Editable`. Each `Editable`, such as the `Document`, needs to know how to restore a full snapshot, and also how to restore a partial snapshot. Each `Editable` is responsible for structuring full and partial data in a way that's useful to it. A `Document`, for example, might serialize itself to JSON. That JSON could be used to represent the whole document, as well as a partial change to the document.
+
+## Transactions, Batching, and Reactions
