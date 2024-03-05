@@ -184,7 +184,7 @@ To achieve a history of surgical state changes in Super Editor, the full snapsho
 ```
 class Editor {
   final Set<Editable> _editables;
-  EditableSnapshot _initialSnapshot;
+  Map<String, EditableSnapshot> _initialSnapshot;
   final List<Map<String, EditableSnapshot> _history;
   final List<Map<String, EditableSnapshot> _future;
 
