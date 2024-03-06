@@ -222,8 +222,9 @@ class Editor {
 
 The `Editor` code for surgical updates doesn't look a whole lot different from the pseudo code that stored the whole editor state on every change. You might wonder where the extra work is happening? Primarily, the difference is within each `Editable`. Each `Editable`, such as the `Document`, needs to know how to restore a full snapshot, and also how to restore a partial snapshot. Each `Editable` is responsible for structuring full and partial data in a way that's useful to it. A `Document`, for example, might serialize itself to JSON. That JSON could be used to represent the whole document, as well as a partial change to the document.
 
-**(Update) Sneaky issues with partial snapshots**
+#### (Update) Sneaky issues with partial snapshots
 
+##### Representing deletions and moves
 After some investigation into partial snapshots, they're trickier than they initially appeared. While the addition and modification of existing data is straight forward, the approach to handling data removal isn't clear.
 
 Take the document as an example. How does a partial snapshot encode the deletion of a node, or a node moving from one position in the node list to another?
@@ -263,6 +264,51 @@ A possible way to handle non-additive changes in a document is to always encode 
   }
 }
 ```
+
+##### Creating nodes from snapshots and partially updating them
+It's worth noting, to be able to restore an initial snapshot, or even apply a snapshot that includes the addition of a node, the `MutableDocument` needs to know about every possible node type that might exist in a document. At best, the `MutableDocument` needs to know which class is associated with the given node data:
+
+```
+Map<String, dynamic> nodeData;
+
+if (nodeData["type"] == "image") {
+  return ImageNode.fromSnapshot(nodeData);
+}
+```
+
+Creation of nodes could be generalized with a Chain of Responsibility:
+
+```
+Map<String, dynamic> nodeData;
+
+for (final nodeFactory in nodeFactories) {
+  final node = nodeFactory(nodeData);
+  if (node != null) {
+    return null;
+  }
+}
+```
+
+##### Partial node updates
+The above discussion shows how partial document updates might be accomplished. But that discussion assumes full replacement of document nodes. It's likely that we'd want partial node updates, too, because a single paragraph node can be quite large in some use-cases, so copying that whole paragraph after every change could result in significant memory usage over time.
+
+Recording partial node updates essentially means encoding deltas:
+
+```
+{
+  id: "a",
+  type: "text",
+  data: {
+    type: "insert",
+    text: {
+      text: "Hello, world!",
+      attributions: []
+    }
+  }
+}
+```
+
+At this point, we've arrived at a delta implementation, rather than a snapshot implementation. It's unclear if there's truly a partial snapshot approach that doesn't reduce to deltas. The tradeoff with deltas is that with deltas, every editable object essentially includes command behavior internally. If deltas are used, is there still a meaningful role for `Command`s?
 
 ## Transactions, Batching, and Reactions
 The undo/redo system needs to work with transactions, batches, and reactions.
