@@ -222,6 +222,47 @@ class Editor {
 
 The `Editor` code for surgical updates doesn't look a whole lot different from the pseudo code that stored the whole editor state on every change. You might wonder where the extra work is happening? Primarily, the difference is within each `Editable`. Each `Editable`, such as the `Document`, needs to know how to restore a full snapshot, and also how to restore a partial snapshot. Each `Editable` is responsible for structuring full and partial data in a way that's useful to it. A `Document`, for example, might serialize itself to JSON. That JSON could be used to represent the whole document, as well as a partial change to the document.
 
+**(Update) Sneaky issues with partial snapshots**
+After some investigation into partial snapshots, they're trickier than they initially appeared. While the addition and modification of existing data is straight forward, the approach to handling data removal isn't clear.
+
+Take the document as an example. How does a partial snapshot encode the deletion of a node, or a node moving from one position in the node list to another?
+
+One approach to removal is to encode the act of removal. For example, a snapshot might explicitly declare "Node abc123 was deleted", or "Node abc123 was moved to index 5". But these aren't really snapshots, they're deltas. Code needs to know how to achieve those goals, rather than blindly applying new data over old data.
+
+A possible way to handle non-additive changes in a document is to always encode the node order in every partial snapshot, and then explicitly pass `null` as the value for removed nodes:
+
+```
+{
+  "order": [
+    "c",
+    "a",
+    "d",
+    "b"
+  ],
+  "nodes": {
+    "a": {
+      "id": "a",
+      "type": "text",
+      "data": {
+        "text": "Hello, world! I'm updated!",
+        "attributions": [
+          {
+            type: "link",
+            start: 7,
+            end: 11,
+            data: {
+              "url": "https://google.com"
+            }
+          }
+        ]
+      }
+    },
+    "e": null,
+    "f": null
+  }
+}
+```
+
 ## Transactions, Batching, and Reactions
 The undo/redo system needs to work with transactions, batches, and reactions.
 
