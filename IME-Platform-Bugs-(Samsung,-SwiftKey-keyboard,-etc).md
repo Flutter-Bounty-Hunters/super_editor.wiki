@@ -16,3 +16,6 @@ Except, at least in Flutter, these events happen in reverse order:
  2. The auto-correction is applied with a text editing delta
 
 Thus, resulting in an error. By the time we receive the auto-correction delta, we're already editing a new (empty) paragraph. The IME delta doesn't make any sense for where we're editing, and there's no easy way for us to know that the delta should apply to the previous paragraph.
+
+#### Related Issues:
+ * https://github.com/Flutter-Bounty-Hunters/super_editor/issues/2979
