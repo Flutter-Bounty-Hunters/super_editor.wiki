@@ -1,5 +1,6 @@
 This document collects our known list of platform IME bugs for specific platforms and keyboards, e.g., Samsung, Microsoft SwiftKey.
 
+## Samsung
 Samsung is notorious for buggy keyboards and IME behavior. Some of these issues are the result of unfortunate (but legal) Samsung decisions that run up against Flutter's IME method channel asynchronous gap.
 
 ### Auto-selection of suggestion upon `newline` button press
