@@ -14,6 +14,8 @@ As a result, we end up both inserting a paragraph and deleting a paragraph at th
 
 We introduced a heuristic to identify and avoid this issue in https://github.com/Flutter-Bounty-Hunters/super_editor/issues/2981
 
+**Note: I think the Microsoft SwiftKey keyboard might also do this same thing**
+
 ## Samsung
 Samsung is notorious for buggy keyboards and IME behavior. Some of these issues are the result of unfortunate (but legal) Samsung decisions that run up against Flutter's IME method channel asynchronous gap.
 
